@@ -10,6 +10,13 @@ The upgrade v1.2.5 -> v1.2.6 can be done without exporting the genesis.
 
 ## Steps
 
+0. Backup data to AWS S3 from one of nodes
+```
+cd ~/.panacead
+vi snapshot.sh   # modify the backup file name
+nohup ./snapshot.sh &>snapshot.log &
+```
+
 1. Backup the old panacea binaries
 ```
 mkdir ~/v1.2.5_bak

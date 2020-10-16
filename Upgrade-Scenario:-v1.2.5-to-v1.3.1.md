@@ -28,10 +28,10 @@ cp /usr/local/bin/panacea* ~/v1.2.5_bak/
 panaceacli status | jq .sync_info.latest_block_height
 ```
 
-3. Stop `panacead` and `panacealcd` service
+3. Stop `panacealcd` and `panacead` service
 ```bash
-sudo systemctl stop panacead
 sudo systemctl stop panacealcd
+sudo systemctl stop panacead
 ```
 
 4. Prepare the new panacea binaries

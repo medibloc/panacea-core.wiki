@@ -47,7 +47,7 @@ panacead start --home=/home/centos/.panacea --halt-height=<halt-height>
 sudo systemctl start panacealcd
 ```
 
-# Phase 2: v1.2.5 -> v1.2.6
+# Phase 2: v1.2.6 -> v1.3.1
 
 ## Purpose
 

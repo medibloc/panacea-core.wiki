@@ -18,7 +18,7 @@
 
 ## Purpose
 
-For using the new `--halt-height` flag which was released as v1.2.6.
+For using the new `--halt-height` flag which was released as v1.2.6-internal.
 
 Because v1.3.1 has the new cosmos module `did`, all nodes should be stopped at the same height, so that the genesis can be exported safely. To do that, the `--halt-height` is needed.
 

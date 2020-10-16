@@ -120,7 +120,7 @@ panacead version --long
 
 5. Migrate exported state from the current cosmos v0.35.x to the new v0.36+ version.
 ```bash
-panacead migrate v0.36 ~/v1.2.6_genesis_export.json --chain-id=<chain-id> --genesis-time=<genesis-time> > ~v1.2.6_genesis_export_migrated.json
+panacead migrate v0.36 ~/v1.2.6_genesis_export.json --chain-id=<chain-id> --genesis-time=<genesis-time> > ~/v1.2.6_genesis_export_migrated.json
 ```
 
 The `<genesis-time>` should be computed relative to the blocktime of `<halt-height>`. It shall be the blocktime of `<halt-height>` + `60 mins` with the sub-seconds truncated.

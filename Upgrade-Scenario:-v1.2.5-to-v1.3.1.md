@@ -39,7 +39,7 @@ panacead version --long
 Don't use `systemctl` because we need `--halt-height`.
 Let's say the halt-height is `latest+600`. 
 ```
-panacead start --home=/home/centos/.panacea --halt-height=<halt-height>
+panacead start --home=/home/centos/.panacead --halt-height=<halt-height>
 ```
 
 6. Start the `panacealcd` service

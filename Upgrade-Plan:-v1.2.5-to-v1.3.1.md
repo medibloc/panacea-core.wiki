@@ -13,14 +13,18 @@ The upgrade v1.2.5 -> v1.2.6 can be done without exporting the genesis.
 0. Backup `~/.panacead/data/` to AWS S3 from one of nodes
 ```bash
 cd ~/.panacead
-vi snapshot.sh   # modify the backup file name
-nohup ./snapshot.sh &>snapshot.log &
+nohup tar czvf - data | aws s3 cp - s3://panacea-snapshot/testnet-data-20201019-v1.2.5.tar.gz &>snapshot.log &
 ```
 
 1. Backup the old panacea binaries
 ```bash
 mkdir ~/v1.2.5_bak
 cp /usr/local/bin/panacea* ~/v1.2.5_bak/
+
+cp -R ~/.panaceacli ~/v1.2.5_bak/
+
+mkdir -p ~/v1.2.5_bak/.panacead/
+cp -R ~/.panacead/config 
 ```
 
 2. Get the latest height from one of nodes
@@ -56,8 +60,13 @@ sudo systemctl start panacealcd
 
 ## Rollback Plan
 
+Because v1.2.6 doesn't change any configs and data format, we can just rollback the binaries.
+
 ```bash
-sudo cp ~/
+sudo cp ~/v1.2.5_bak/panacea* /usr/local/bin/
+
+sudo systemctl start panacead
+sudo systemctl start panacealcd
 ```
 
 # Phase 2: v1.2.6 -> v1.3.1
@@ -68,34 +77,24 @@ For DID operations + New `medibloc/cosmos-sdk` v0.37.15
 
 ## Steps
 
-1. Backup everything except `~/.panacead/data/`
-```bash
-mkdir ~/v1.2.6_bak
+0. We don't need to backup data/configs. Let's use the backup made at the Phase 1 to reduce the downtime.
 
-cp /usr/local/bin/panacea* ~/v1.2.6_bak/
-
-cp -R ~/.panaceacli ~/v1.2.6_bak/
-
-mkdir -p ~/v1.2.6_bak/.panacead/
-cp -R ~/.panacead/config 
-```
-
-2. Wait until all `panacead`s are stopped at the halt-height.
+1. Wait until all `panacead`s are stopped at the halt-height.
 ```bash
 watch 'ps -ef | grep panacead'
 ```
 
-3. Stop the `panacealcd` service
+2. Stop the `panacealcd` service
 ```bash
 sudo systemctl stop panacealcd
 ```
 
-4. Export existing state
+3. Export existing state
 ```bash
 panacead export --for-zero-height --height=<halt-height> > ~/v1.2.6_genesis_export.json
 ```
 
-5. Prepare the new panacea binaries.
+4. Prepare the new panacea binaries.
 ```bash
 git checkout v1.3.1 && make install
 sudo cp $GOPATH/bin/panacea* /usr/local/bin/
@@ -103,23 +102,39 @@ panaceacli version --long
 panacead version --long
 ```
 
-6. Reset state
+5. Reset state
 ```bash
 panacead unsafe-reset-all
 ```
 
-7. Move the new genesis file to the config directory
+6. Move the new genesis file to the config directory
 ```bash
 cp ~/v1.2.6_genesis_export.json ~/.panacead/config/genesis.json
 ```
 
-8. Start the `panacead`
+7. Start the `panacead`
 Here, let's use the `systemctl` again, because we don't need the `--halt-height` anymore.
 ```bash
 sudo systemctl start panacead
 ```
 
-9. Start the `panacealcd` only at the Duplex and Sentry
+8. Start the `panacealcd` only at the Duplex and Sentry
 ```bash
 sudo systemctl start panacealcd
+```
+
+## Rollback Plan
+
+Because v1.3.1 will change some configs and data format, we should rollback with the data backed up at the Phase 1.
+```bash
+cd ~/.panacead
+s3 cp s3://panacea-snapshot/testnet-data-20201019-v1.2.5.tar.gz - | tar -xzv
+
+rm -rf ~/.panaceacli
+cp -R ~/v1.2.5_bak/.panaceacli ~
+
+rm -rf ~/.panacead/config
+cp -R ~/v1.2.5_bak/.panacead/config ~/.panacead/
+
+sudo cp ~/v1.2.5_bak/panacea* /usr/local/bin/
 ```

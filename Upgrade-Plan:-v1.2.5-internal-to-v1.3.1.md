@@ -118,17 +118,24 @@ panaceacli version --long
 panacead version --long
 ```
 
-5. Reset state
+5. Migrate exported state from the current cosmos v0.35.x to the new v0.36+ version.
+```bash
+panacead migrate v0.36 ~/v1.2.6_genesis_export.json --chain-id=<chain-id> --genesis-time=<genesis-time> > ~v1.2.6_genesis_export_migrated.json
+```
+
+The `<genesis-time>` should be computed relative to the blocktime of `<halt-height>`. It shall be the blocktime of `<halt-height>` + `60 mins` with the sub-seconds truncated.
+
+6. Reset state
 ```bash
 panacead unsafe-reset-all
 ```
 
-6. Move the new genesis file to the config directory
+7. Move the new genesis file to the config directory
 ```bash
-cp ~/v1.2.6_genesis_export.json ~/.panacead/config/genesis.json
+cp ~/v1.2.6_genesis_export_migrated.json ~/.panacead/config/genesis.json
 ```
 
-7. Add the new `disallow-validator-creation` option to the `app.toml`.
+8. Add the new `disallow-validator-creation` option to the `app.toml`.
 
 IMPORTANT: From v1.3.1, we don't use the `medibloc/cosmos-sdk@vX.X.X-internal`. The `medibloc/cosmos-sdk` will be released without the `-internal` suffix because the `disallow-validator-creation` option has been introduced.
 ```bash
@@ -138,13 +145,13 @@ vi ~/.panacead/config/app.toml
 disallow-validator-creation = true
 ```
 
-8. Start the `panacead`
+9. Start the `panacead`
 Here, let's use the `systemctl` again, because we don't need the `--halt-height` anymore.
 ```bash
 sudo systemctl start panacead
 ```
 
-9. Start the `panacealcd` only at the Duplex and Sentry
+10. Start the `panacealcd` only at the Duplex and Sentry
 ```bash
 sudo systemctl start panacealcd
 ```

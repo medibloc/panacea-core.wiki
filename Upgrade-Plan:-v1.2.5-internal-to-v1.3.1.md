@@ -129,6 +129,8 @@ cp ~/v1.2.6_genesis_export.json ~/.panacead/config/genesis.json
 ```
 
 7. Add the new `disallow-validator-creation` option to the `app.toml`.
+
+IMPORTANT: From v1.3.1, we don't use the `medibloc/cosmos-sdk@vX.X.X-internal`. The `medibloc/cosmos-sdk` will be released without the `-internal` suffix because the `disallow-validator-creation` option has been introduced.
 ```bash
 vi ~/.panacead/config/app.toml
 

@@ -1,4 +1,20 @@
-# Phase 1: v1.2.5 -> v1.2.6
+- [Intro](#intro)
+- [Phase 1: v1.2.5-internal -> v1.2.6-internal](#phase-1-v125-internal---v126-internal)
+  * [Purpose](#purpose)
+  * [Steps](#steps)
+  * [Rollback Plan](#rollback-plan)
+- [Phase 2: v1.2.6-internal -> v1.3.1](#phase-2-v126-internal---v131)
+  * [Purpose](#purpose-1)
+  * [Steps](#steps-1)
+  * [Rollback Plan](#rollback-plan-1)
+- [Reference](#reference)
+
+# Intro
+
+- v1.2.6-internal: https://github.com/medibloc/panacea-core/releases/tag/v1.2.6-internal
+- v1.3.1: to be released (https://github.com/medibloc/panacea-core/commit/dfbaa62a90b931b8001a6fee2ae8ee2d7b1241d0) 
+
+# Phase 1: v1.2.5-internal -> v1.2.6-internal
 
 ## Purpose
 
@@ -6,7 +22,7 @@ For using the new `--halt-height` flag which was released as v1.2.6.
 
 Because v1.3.1 has the new cosmos module `did`, all nodes should be stopped at the same height, so that the genesis can be exported safely. To do that, the `--halt-height` is needed.
 
-The upgrade v1.2.5 -> v1.2.6 can be done without exporting the genesis.
+The upgrade v1.2.5-internal -> v1.2.6-internal can be done without exporting the genesis.
 
 ## Steps
 
@@ -60,7 +76,7 @@ sudo systemctl start panacealcd
 
 ## Rollback Plan
 
-Because v1.2.6 doesn't change any configs and data format, we can just rollback the binaries.
+Because v1.2.6-internal doesn't change any configs and data format, we can just rollback the binaries.
 
 ```bash
 sudo cp ~/v1.2.5_bak/panacea* /usr/local/bin/
@@ -69,7 +85,7 @@ sudo systemctl start panacead
 sudo systemctl start panacealcd
 ```
 
-# Phase 2: v1.2.6 -> v1.3.1
+# Phase 2: v1.2.6-internal -> v1.3.1
 
 ## Purpose
 
@@ -112,13 +128,21 @@ panacead unsafe-reset-all
 cp ~/v1.2.6_genesis_export.json ~/.panacead/config/genesis.json
 ```
 
-7. Start the `panacead`
+7. Add the new `disallow-validator-creation` option to the `app.toml`.
+```bash
+vi ~/.panacead/config/app.toml
+
+# DisallowValidatorCreation is a flag for disallowing the validator creation.
+disallow-validator-creation = true
+```
+
+8. Start the `panacead`
 Here, let's use the `systemctl` again, because we don't need the `--halt-height` anymore.
 ```bash
 sudo systemctl start panacead
 ```
 
-8. Start the `panacealcd` only at the Duplex and Sentry
+9. Start the `panacealcd` only at the Duplex and Sentry
 ```bash
 sudo systemctl start panacealcd
 ```
@@ -138,3 +162,6 @@ cp -R ~/v1.2.5_bak/.panacead/config ~/.panacead/
 
 sudo cp ~/v1.2.5_bak/panacea* /usr/local/bin/
 ```
+
+# Reference
+https://github.com/cosmos/gaia/blob/master/docs/migration/cosmoshub-2.md

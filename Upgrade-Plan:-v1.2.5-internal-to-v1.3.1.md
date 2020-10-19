@@ -40,7 +40,7 @@ cp /usr/local/bin/panacea* ~/v1.2.5_bak/
 cp -R ~/.panaceacli ~/v1.2.5_bak/
 
 mkdir -p ~/v1.2.5_bak/.panacead/
-cp -R ~/.panacead/config  ~/v1.2.5_bak/.panacead/
+cp -R ~/.panacead/config ~/v1.2.5_bak/.panacead/
 ```
 
 2. Get the latest height from one of nodes

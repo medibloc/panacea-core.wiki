@@ -57,7 +57,7 @@ sudo systemctl stop panacead
 4. Prepare the new panacea binaries
 ```bash
 git checkout v1.2.6-internal && make install
-sudo cp $GOPATH/bin/panacea* /usr/local/bin/
+sudo cp ~/go/bin/panacea* /usr/local/bin/
 panaceacli version --long
 panacead version --long
 ```
@@ -113,7 +113,7 @@ panacead export --for-zero-height --height=<halt-height> > ~/v1.2.6_genesis_expo
 4. Prepare the new panacea binaries.
 ```bash
 git checkout v1.3.1 && make install
-sudo cp $GOPATH/bin/panacea* /usr/local/bin/
+sudo cp ~/go/bin/panacea* /usr/local/bin/
 panaceacli version --long
 panacead version --long
 ```

@@ -68,7 +68,7 @@ panacead version --long
 
 5. Start `panacead` with `--halt-height`
 Don't use `systemctl` because we need `--halt-height`.
-Let's say the halt-height is `latest+100`. 
+Let's say the halt-height is `latest+500`. 
 ```bash
 panacead start --home=/home/centos/.panacead --halt-height=<halt-height>
 ```

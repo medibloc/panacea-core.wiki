@@ -149,13 +149,21 @@ vi ~/.panacead/config/app.toml
 disallow-validator-creation = true
 ```
 
-9. Start the `panacead`
+9. Modify the `db_backend` from `leveldb` to `goleveldb`.
+```bash
+vi ~/.panacead/config/config.toml
+
+# Database backend: goleveldb | memdb | cleveldb
+db_backend = "goleveldb"
+```
+
+10. Start the `panacead`
 Here, let's use the `systemctl` again, because we don't need the `--halt-height` anymore.
 ```bash
 sudo systemctl start panacead
 ```
 
-10. Start the `panacealcd` only at the Duplex and Sentry
+11. Start the `panacealcd` only at the Duplex and Sentry
 ```bash
 sudo systemctl start panacealcd
 ```

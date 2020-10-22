@@ -28,6 +28,9 @@ The upgrade v1.2.5-internal -> v1.2.6-internal can be done without exporting the
 
 0. Backup `~/.panacead/data/` to AWS S3 from one of nodes
 ```bash
+sudo systemctl stop panacealcd
+sudo systemctl stop panacead
+
 cd ~/.panacead
 nohup tar czvf - data | aws s3 cp - s3://panacea-snapshot/testnet-data-20201019-v1.2.5.tar.gz &>snapshot.log &
 ```
@@ -50,6 +53,7 @@ panaceacli status | jq .sync_info.latest_block_height
 
 3. Stop `panacealcd` and `panacead` service
 ```bash
+# If they were already terminated at the step 0, don't need to do anything.
 sudo systemctl stop panacealcd
 sudo systemctl stop panacead
 ```

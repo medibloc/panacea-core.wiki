@@ -164,7 +164,21 @@ Here, let's use the `systemctl` again, because we don't need the `--halt-height`
 sudo systemctl start panacead
 ```
 
-11. Start the `panacealcd` only at the Duplex and Sentry
+11. Modify the chain-id for `panacealcd`.
+```bash
+vi ~/.panaceacli/config/config.toml
+
+chain-id = "hygieia-2"
+
+# or,
+
+sudo vim /etc/systemd/system/panacealcd.service
+
+ExecStart=/usr/local/bin/panaceacli .... --chain-id hygieia-2
+```
+
+12. Start the `panacealcd` only at the Duplex and Sentry
+
 ```bash
 sudo systemctl start panacealcd
 ```

@@ -32,7 +32,12 @@ sudo systemctl stop panacealcd
 sudo systemctl stop panacead
 
 cd ~/.panacead
-nohup tar czvf - data | aws s3 cp - s3://panacea-snapshot/testnet-data-20201019-v1.2.5.tar.gz &>snapshot.log &
+
+# This example uses our internal AWS S3. Please change this to your environment.
+tar czvf - data | aws s3 cp - s3://panacea-snapshot/testnet-data-20201019-v1.2.5.tar.gz
+
+sudo systemctl start panacead
+sudo systemctl start panacealcd
 ```
 
 1. Backup the old panacea binaries

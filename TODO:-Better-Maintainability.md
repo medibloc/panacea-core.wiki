@@ -3,6 +3,7 @@
 ### SDK Integration Tests
 - Java SDK + panacea-core
 - Typescript SDK + panacea-core
+- Explorer + Any
 
 
 ### Better Documentation

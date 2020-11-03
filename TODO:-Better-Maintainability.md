@@ -12,7 +12,7 @@
   - Roadmap
   - Links for other repos
 - Operation Guides
-  - Upgrade guides
+  - Upgrade guide
 - Development Guides
   - Contribution Guides
     - How to make PRs

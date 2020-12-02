@@ -1,5 +1,5 @@
 - [Intro](#intro)
-- [Phase 1: `v1.2.5-internal` -> `v1.2.7-internal`](#phase-1-v125-internal---v127-internal)
+- [Phase 1: `v1.2.5` -> `v1.2.7-internal`](#phase-1-v125---v127-internal)
   * [Purpose](#purpose)
   * [Steps](#steps)
   * [Rollback Plan](#rollback-plan)
@@ -20,7 +20,7 @@
   - `v1.2.7-internal`: https://github.com/medibloc/panacea-core/releases/tag/v1.2.7-internal
   - `v1.3.2`: https://github.com/medibloc/panacea-core/releases/tag/v1.3.2
 
-# Phase 1: `v1.2.5-internal` -> `v1.2.7-internal`
+# Phase 1: `v1.2.5` -> `v1.2.7-internal`
 
 ## Purpose
 
@@ -28,7 +28,7 @@ For using the new `--halt-height` flag which was released as `v1.2.7-internal`.
 
 Because `v1.3.2` has the new cosmos module `did`, all nodes should be stopped at the same height, so that the genesis can be exported safely. To do that, the `--halt-height` is needed.
 
-The upgrade `v1.2.5-internal` -> `v1.2.7-internal` can be done without exporting the genesis.
+The upgrade `v1.2.5` -> `v1.2.7-internal` can be done without exporting the genesis.
 
 ## Steps
 

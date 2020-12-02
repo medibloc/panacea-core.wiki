@@ -12,9 +12,10 @@
 
 # Intro
 
-- `v1.2.7-internal`: https://github.com/medibloc/panacea-core/releases/tag/v1.2.7-internal
-- `v1.3.2`: https://github.com/medibloc/panacea-core/releases/tag/v1.3.2
-- The upgrade height: *28,810,003*.
+- The upgrade height: **28,810,003**.
+- Target versions
+  - `v1.2.7-internal`: https://github.com/medibloc/panacea-core/releases/tag/v1.2.7-internal
+  - `v1.3.2`: https://github.com/medibloc/panacea-core/releases/tag/v1.3.2
 
 
 # Phase 1: `v1.2.5-internal` -> `v1.2.7-internal`

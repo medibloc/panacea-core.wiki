@@ -15,7 +15,7 @@
 
 - The upgrade height: **29,072,983** (To be decided soon).
 - The upgrade procedure should be performed on `December 15, 2020 at or around 02:00 AM UTC`. (To be decided soon)
-    - Note that there are some API breaking changes which should be followed up by service providers, such as trading companies. All service providers should prepare related changes on their side before the Mainnet upgrade.
+    - Note that there are some API breaking changes which should be followed up by service providers, such as trading companies. All service providers should prepare related changes on their side before the Mainnet upgrade. For details, please see the [Notes for Service Providers](#notes-for-service-providers).
 - Target versions
   - `v1.2.7-internal`: https://github.com/medibloc/panacea-core/releases/tag/v1.2.7-internal
   - `v1.3.2`: https://github.com/medibloc/panacea-core/releases/tag/v1.3.2

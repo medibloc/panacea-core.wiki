@@ -13,11 +13,11 @@
 
 # Intro
 
-- The upgrade height: **28,810,003** (To be decided soon).
+- The upgrade height: **29,072,983** (To be decided soon).
+- The upgrade procedure should be performed on `December 15, 2020 at or around 02:00 AM UTC`. (To be decided soon)
 - Target versions
   - `v1.2.7-internal`: https://github.com/medibloc/panacea-core/releases/tag/v1.2.7-internal
   - `v1.3.2`: https://github.com/medibloc/panacea-core/releases/tag/v1.3.2
-
 
 # Phase 1: `v1.2.5-internal` -> `v1.2.7-internal`
 
@@ -73,9 +73,9 @@ panacead version --long
 
 4. Start `panacead` with `--halt-height`
 Don't use `systemctl` because we need to use the `--halt-height` option and the process shouldn't be restarted automatically.
-Note that the halt height should be `28810003`.
+Note that the halt height should be `29072983`.
 ```bash
-panacead start --home=/home/centos/.panacead --halt-height=28810003
+panacead start --home=/home/centos/.panacead --halt-height=29072983
 ```
 
 5. Start the `panacealcd` service (REST API server).
@@ -116,9 +116,9 @@ sudo systemctl stop panacealcd
 ```
 
 3. Export existing state
-Note that the halt height is `28810003`.
+Note that the halt height is `29072983`.
 ```bash
-panacead export --for-zero-height --height=28810003 ~/v1.2.7_genesis_export.json
+panacead export --for-zero-height --height=29072983 ~/v1.2.7_genesis_export.json
 ```
 
 4. Prepare the new panacea binaries.

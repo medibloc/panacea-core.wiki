@@ -37,7 +37,7 @@ sudo systemctl stop panacead
 cd ~/.panacead
 
 # This example uses our internal AWS S3. Please change this to your environment.
-tar czvf - data | aws s3 cp - s3://panacea-snapshot/testnet-data-20201019-v1.2.5.tar.gz
+tar czvf - data | aws s3 cp - s3://panacea-snapshot/mainnet-data-2020xxxx-v1.2.5.tar.gz
 
 sudo systemctl start panacead
 sudo systemctl start panacealcd
@@ -193,7 +193,7 @@ sudo systemctl start panacealcd
 Because `v1.3.2` will change some configs and data format, we should rollback with the data backed up at the Phase 1.
 ```bash
 cd ~/.panacead
-s3 cp s3://panacea-snapshot/testnet-data-20201019-v1.2.5.tar.gz - | tar -xzv
+s3 cp s3://panacea-snapshot/mainnet-data-2020xxxx-v1.2.5.tar.gz - | tar -xzv
 
 rm -rf ~/.panaceacli
 cp -R ~/v1.2.5_bak/.panaceacli ~

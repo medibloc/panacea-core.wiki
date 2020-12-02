@@ -283,6 +283,7 @@ Before:
     {
         "height": 1,
         "txHash": "....", 
+        ...
     }
 ]
 ```
@@ -292,7 +293,8 @@ After:
     "txs": [
         {
             "height": 1,
-            "txHash": "....", 
+            "txHash": "....",
+            ...
         }
     ]
 }
@@ -306,7 +308,8 @@ Before:
     "type": "auth/Account",
     "value": {
         "address": "...",
-        "account_number": "10"
+        "account_number": "10",
+        ...
     }
 }
 ```
@@ -318,7 +321,8 @@ After:
         "type": "cosmos-sdk/Account",
         "value": {
             "address": "...",
-            "account_number": "..."
+            "account_number": "10",
+            ...
         }
     }
 }

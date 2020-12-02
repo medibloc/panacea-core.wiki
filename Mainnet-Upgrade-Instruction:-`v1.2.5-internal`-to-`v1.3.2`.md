@@ -7,12 +7,13 @@
   * [Purpose](#purpose-1)
   * [Steps](#steps-1)
   * [Rollback Plan](#rollback-plan-1)
+- [Notes for Service Providers](#notes-for-service-providers)
 - [Reference](#reference)
 
 
 # Intro
 
-- The upgrade height: **28,810,003**.
+- The upgrade height: **28,810,003** (To be decided soon).
 - Target versions
   - `v1.2.7-internal`: https://github.com/medibloc/panacea-core/releases/tag/v1.2.7-internal
   - `v1.3.2`: https://github.com/medibloc/panacea-core/releases/tag/v1.3.2
@@ -203,6 +204,124 @@ rm -rf ~/.panacead/config
 cp -R ~/v1.2.5_bak/.panacead/config ~/.panacead/
 
 sudo cp ~/v1.2.5_bak/panacea* /usr/local/bin/
+```
+
+
+# Notes for Service Providers
+
+## API breaking changes
+
+There are an unusual amount of API breakage between Cosmos SDK `v0.35` and `v0.37.14`.
+Because Panacea is based on Cosmos SDK, the service providers should update their source code according to the new Cosmos SDK REST API.
+
+HTTP request formats have not  been changed. Only HTTP response formats have been changed.
+
+In short, there are two big changes:
+1. Anyone running signing infrastructure(wallets and exchanges) should be conscious that the type: field on StdTx will have changed from `"type":"auth/StdTx","value":...` to `"type":"cosmos-sdk/StdTx","value":...`.
+2. As mentioned in the Cosmos SDK [CHANGELOG](https://github.com/cosmos/cosmos-sdk/blob/master/CHANGELOG.md), many queries are wrapped with `height` fields now.
+
+For details, please see the following sections. If you are using other APIs which are not listed in the following sections, please contact us.
+
+### GET `/node_info`
+
+Before:
+```json
+{
+    "id": "...",
+    "listen_addr": "...",
+    ...
+}
+```
+After:
+```json
+{
+    "node_info": {
+        "id": "...",
+        "listen_addr": "...",
+        ...
+    },
+    "application_version": {
+        "name": "panacea-core",
+        "version": "x.x.x",
+        ...
+    }
+}
+```
+
+### GET `/txs/{tx_hash}`
+
+Before:
+```json
+{
+    "height": "1",
+    "txHash": "....", 
+    "tx": {
+        "type": "auth/StdTx",
+        ...
+    },
+    ...
+}
+```
+After:
+```json
+{
+    "height": "1",
+    "txHash": "....", 
+    "tx": {
+        "type": "cosmos-sdk/StdTx",
+        ...
+    },
+    ...
+}
+```
+
+### GET `/txs?tx_height={height}`
+
+Before:
+```json
+[
+    {
+        "height": 1,
+        "txHash": "....", 
+    }
+]
+```
+After:
+```json
+{
+    "txs": [
+        {
+            "height": 1,
+            "txHash": "....", 
+        }
+    ]
+}
+```
+
+### GET `/auth/accounts/{address}`
+
+Before:
+```json
+{
+    "type": "auth/Account",
+    "value": {
+        "address": "...",
+        "account_number": "10"
+    }
+}
+```
+After:
+```json
+{
+    "height": "12345",
+    "result": {
+        "type": "cosmos-sdk/Account",
+        "value": {
+            "address": "...",
+            "account_number": "..."
+        }
+    }
+}
 ```
 
 # Reference

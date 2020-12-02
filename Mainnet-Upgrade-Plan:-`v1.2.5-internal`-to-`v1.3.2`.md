@@ -1,9 +1,9 @@
 - [Intro](#intro)
-- [Phase 1: v1.2.5-internal -> v1.2.7-internal](#phase-1-v125-internal---v127-internal)
+- [Phase 1: `v1.2.5-internal` -> `v1.2.7-internal`](#phase-1-v125-internal---v127-internal)
   * [Purpose](#purpose)
   * [Steps](#steps)
   * [Rollback Plan](#rollback-plan)
-- [Phase 2: v1.2.7-internal -> v1.3.2](#phase-2-v127-internal---v132)
+- [Phase 2: `v1.2.7-internal` -> `v1.3.2`](#phase-2-v127-internal---v132)
   * [Purpose](#purpose-1)
   * [Steps](#steps-1)
   * [Rollback Plan](#rollback-plan-1)
@@ -12,20 +12,20 @@
 
 # Intro
 
-- v1.2.7-internal: https://github.com/medibloc/panacea-core/releases/tag/v1.2.7-internal
-- v1.3.2: https://github.com/medibloc/panacea-core/releases/tag/v1.3.2
+- `v1.2.7-internal`: https://github.com/medibloc/panacea-core/releases/tag/v1.2.7-internal
+- `v1.3.2`: https://github.com/medibloc/panacea-core/releases/tag/v1.3.2
 - The upgrade height: *28,810,003*.
 
 
-# Phase 1: v1.2.5-internal -> v1.2.7-internal
+# Phase 1: `v1.2.5-internal` -> `v1.2.7-internal`
 
 ## Purpose
 
-For using the new `--halt-height` flag which was released as v1.2.7-internal.
+For using the new `--halt-height` flag which was released as `v1.2.7-internal`.
 
-Because v1.3.2 has the new cosmos module `did`, all nodes should be stopped at the same height, so that the genesis can be exported safely. To do that, the `--halt-height` is needed.
+Because `v1.3.2` has the new cosmos module `did`, all nodes should be stopped at the same height, so that the genesis can be exported safely. To do that, the `--halt-height` is needed.
 
-The upgrade v1.2.5-internal -> v1.2.7-internal can be done without exporting the genesis.
+The upgrade `v1.2.5-internal` -> `v1.2.7-internal` can be done without exporting the genesis.
 
 ## Steps
 
@@ -83,7 +83,7 @@ sudo systemctl start panacealcd
 
 ## Rollback Plan
 
-Because v1.2.7-internal doesn't change any configs and data format, we can just rollback the binaries.
+Because `v1.2.7-internal` doesn't change any configs and data format, we can just rollback the binaries.
 
 ```bash
 sudo cp ~/v1.2.5_bak/panacea* /usr/local/bin/
@@ -93,7 +93,7 @@ sudo systemctl start panacealcd
 ```
 
 
-# Phase 2: v1.2.7-internal -> v1.3.2
+# Phase 2: `v1.2.7-internal` -> `v1.3.2`
 
 ## Purpose
 
@@ -147,7 +147,7 @@ cp ~/v1.2.7_genesis_export_migrated.json ~/.panacead/config/genesis.json
 
 8. Add the new `disallow-validator-creation` option to the `app.toml`.
 
-IMPORTANT: Previously, this option has been hard-coded in the Cosmos SDK forked by MediBloc. From Panacea v1.3.2, we have made this option configurable.
+IMPORTANT: Previously, this option has been hard-coded in the Cosmos SDK forked by MediBloc. From Panacea `v1.3.2`, we have made this option configurable.
 ```bash
 vi ~/.panacead/config/app.toml
 
@@ -190,7 +190,7 @@ sudo systemctl start panacealcd
 
 ## Rollback Plan
 
-Because v1.3.2 will change some configs and data format, we should rollback with the data backed up at the Phase 1.
+Because `v1.3.2` will change some configs and data format, we should rollback with the data backed up at the Phase 1.
 ```bash
 cd ~/.panacead
 s3 cp s3://panacea-snapshot/testnet-data-20201019-v1.2.5.tar.gz - | tar -xzv
